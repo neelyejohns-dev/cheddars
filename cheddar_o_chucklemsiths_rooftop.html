@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheddar O'Chucklesmiths | Rooftop Cheddar Experience</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cheddar: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            DEFAULT: '#f59e0b'
+                        },
+                        millennial: {
+                            pink: '#fbcfe8',
+                            rose: '#fda4af',
+                            dust: '#e2cbd2',
+                            sage: '#d1fae5',
+                            darkgreen: '#065f46',
+                            cream: '#fdfbf7',
+                            charcoal: '#1c1b19'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fdfbf7;
+        }
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom smooth transition style */
+        .interactive-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .interactive-card:hover {
+            transform: translateY(-4px);
+        }
+        /* Aesthetic glow */
+        .cheddar-glow {
+            box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.3);
+        }
+    </style>
+</head>
+<body class="text-slate-800 bg-millennial-cream overflow-x-hidden">
+
+
+    <!-- NAVIGATION BAR -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-orange-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2 group">
+                    <span class="text-3xl">🧀</span>
+                    <div>
+                        <span class="serif-title text-base sm:text-lg font-bold text-slate-900 tracking-tight block">Cheddar O'Chucklesmiths</span>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-cheddar-600 block -mt-1">The Rooftop Experience</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav links -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-700">
+                    <a href="#vibe-quiz" class="hover:text-cheddar-600 transition-colors">Vibe Quiz</a>
+                    <a href="#menu" class="hover:text-cheddar-600 transition-colors">Menu</a>
+                    <a href="#board-builder" class="hover:text-cheddar-600 transition-colors">Board Builder</a>
+                    <a href="#book" class="bg-slate-900 text-white px-5 py-2.5 rounded-full hover:bg-cheddar hover:text-slate-950 transition-all duration-300 shadow">Book A Vibe</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileNav()" class="p-2 rounded-lg text-slate-600 hover:bg-orange-50 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Dropdown -->
+        <div id="mobile-nav" class="hidden md:hidden bg-white border-b border-orange-100 px-4 py-4 space-y-3 transition-all">
+            <a href="#vibe-quiz" onclick="toggleMobileNav()" class="block text-slate-700 font-medium py-2">Vibe Quiz</a>
+            <a href="#menu" onclick="toggleMobileNav()" class="block text-slate-700 font-medium py-2">The Menu</a>
+            <a href="#board-builder" onclick="toggleMobileNav()" class="block text-slate-700 font-medium py-2">Board Builder</a>
+            <a href="#book" onclick="toggleMobileNav()" class="block bg-slate-900 text-white text-center py-2.5 rounded-full font-medium">Book A Vibe</a>
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <header class="relative overflow-hidden py-16 lg:py-24 bg-gradient-to-b from-amber-50/50 via-pink-50/30 to-white">
+        <!-- Playful Background Accents -->
+        <div class="absolute -top-12 -left-12 w-64 h-64 rounded-full bg-pink-100/50 blur-2xl"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-amber-100/50 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left text content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 border border-amber-200 text-xs font-bold text-amber-800 uppercase tracking-wider">
+                        <span>✨</span> Unapologetically Boujee. Existentially Chill.
+                    </div>
+                    
+                    <h1 class="serif-title text-4xl sm:text-6xl font-bold text-slate-950 leading-[1.1]">
+                        No thoughts, just <span class="relative inline-block text-cheddar-600 font-serif italic">
+                            curds.
+                            <svg class="absolute -bottom-2 left-0 w-full" height="10" viewBox="0 0 100 10" preserveAspectRatio="none" fill="none"><path d="M0,5 C30,9 70,1 100,5" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/></svg>
+                        </span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                        Welcome to <strong class="font-semibold text-slate-900">Cheddar O'Chucklesmiths</strong>, Knoxville's premiere rooftop destination where premium artisanal cheddar meets modern-day corporate burnout coping mechanisms. Come for the aesthetic cheese pulls, stay for the craft mocktails and self-deprecating laughs.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#board-builder" class="w-full sm:w-auto px-8 py-4 rounded-full bg-slate-950 text-white font-semibold text-center hover:bg-cheddar hover:text-slate-950 transition-all duration-300 shadow-lg hover:shadow-amber-200">
+                            Build A Board
+                        </a>
+                        <a href="#vibe-quiz" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-slate-800 border border-slate-200 font-semibold text-center hover:bg-slate-50 transition-colors">
+                            Take The Vibe Quiz
+                        </a>
+                    </div>
+
+                    <!-- Millennial Flex Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-100 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-slate-900 serif-title">100%</span>
+                            <span class="text-xs text-slate-500 uppercase tracking-wider">Aesthetic Pull</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-slate-900 serif-title">4.8★</span>
+                            <span class="text-xs text-slate-500 uppercase tracking-wider">Yelp Coping Rating</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-slate-900 serif-title">0%</span>
+                            <span class="text-xs text-slate-500 uppercase tracking-wider">Emails Answered</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Image/SVG block -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="w-full max-w-sm sm:max-w-md aspect-square bg-white rounded-[2.5rem] shadow-2xl p-6 border border-amber-100 relative overflow-hidden flex flex-col justify-between">
+                        <!-- Top header card design -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-400">TODAY'S FEATURED VIBE</span>
+                            <span class="px-2 py-0.5 rounded bg-pink-100 text-[10px] font-bold text-pink-700">INSTAGRAMMABLE AF</span>
+                        </div>
+
+                        <!-- Mid Content: Interactive visual mock -->
+                        <div class="my-auto py-6 text-center space-y-4">
+                            <div class="text-8xl animate-bounce duration-1000">🧀</div>
+                            <h3 class="serif-title text-2xl font-semibold text-slate-900">The Existential Dread Cheddar</h3>
+                            <p class="text-xs text-slate-500 max-w-xs mx-auto">
+                                "Aged 24 months, which is exactly how long you've been meaning to update your LinkedIn profile."
+                            </p>
+                        </div>
+
+                        <!-- Card footer / Pricing slider aesthetic -->
+                        <div class="bg-amber-50 rounded-2xl p-4 border border-amber-100">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="font-bold text-slate-700">Aesthetic Meltdown Level</span>
+                                <span class="font-bold text-amber-600 uppercase">Extreme</span>
+                            </div>
+                            <div class="w-full bg-amber-200 h-2.5 rounded-full mt-2 overflow-hidden">
+                                <div class="bg-amber-500 h-full rounded-full" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+
+    <!-- VIBE QUIZ SECTION -->
+    <section id="vibe-quiz" class="py-16 bg-white border-y border-orange-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="text-center space-y-3 mb-10">
+                <span class="text-xs uppercase font-extrabold tracking-widest text-cheddar">Vibe Check</span>
+                <h2 class="serif-title text-3xl sm:text-4xl font-bold text-slate-900">Which Curd Fits Your Current Mental Vibe?</h2>
+                <p class="text-sm text-slate-500 max-w-md mx-auto">Let our curated algorithm diagnose your spiritual cheese alignment. Be honest—adulting is a safe space here.</p>
+            </div>
+
+            <!-- Interactive Quiz Box -->
+            <div class="bg-slate-50 border border-slate-100 rounded-3xl p-6 sm:p-10 shadow-sm relative">
+                <!-- Progress Indicator -->
+                <div class="flex items-center justify-between text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">
+                    <span id="quiz-progress-text">Question 1 of 3</span>
+                    <span id="quiz-progress-percent">33%</span>
+                </div>
+                <div class="w-full h-1 bg-slate-200 rounded-full mb-8">
+                    <div id="quiz-progress-bar" class="bg-cheddar h-full rounded-full transition-all duration-300" style="width: 33.3%;"></div>
+                </div>
+
+                <!-- Questions and Options Container -->
+                <div id="quiz-content" class="space-y-6">
+                    <!-- Dynamic Question will render here -->
+                </div>
+
+                <!-- Action Button -->
+                <div class="mt-8 pt-6 border-t border-slate-200 flex justify-between items-center">
+                    <button onclick="prevQuizQuestion()" id="quiz-back-btn" class="text-xs font-bold text-slate-400 hover:text-slate-600 disabled:opacity-0 transition-opacity" disabled>
+                        ← Back
+                    </button>
+                    <span class="text-xs italic text-slate-400">Guaranteed 100% scientifically unverified</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- THE MENU SECTION -->
+    <section id="menu" class="py-16 bg-millennial-cream relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-3 mb-12">
+                <span class="text-xs uppercase font-extrabold tracking-widest text-pink-600">Pure Indulgence</span>
+                <h2 class="serif-title text-3xl sm:text-5xl font-bold text-slate-900">The "Adulting is Hard" Menu</h2>
+                <p class="text-sm text-slate-500 max-w-lg mx-auto">High quality curation with a heavy side of relatable modern existentialism. Completely dairy-indulgent and gluten-accepting.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Left: Curds & Melts -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-orange-100/50 space-y-6">
+                    <div class="flex items-center space-x-3 pb-4 border-b border-orange-50">
+                        <span class="text-2xl">🔥</span>
+                        <h3 class="serif-title text-xl font-bold text-slate-950">Curds & Melted Dreams</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Menu Item 1 -->
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-bold text-slate-950 hover:text-cheddar transition-colors">The "Quiet Quitter" Cheddar Platter</h4>
+                                    <span class="px-2 py-0.5 rounded bg-amber-100 text-[9px] font-bold text-amber-800">MOST POPULAR</span>
+                                </div>
+                                <p class="text-xs text-slate-500">18-Month Aged sharp organic cheddar. Served cold, raw, and completely unbothered, just like your energy level at work.</p>
+                            </div>
+                            <span class="font-serif text-lg font-bold text-slate-950">$24.00</span>
+                        </div>
+
+                        <!-- Menu Item 2 -->
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-bold text-slate-950">"This Could Have Been an Email" Fondue</h4>
+                                    <span class="px-2 py-0.5 rounded bg-pink-100 text-[9px] font-bold text-pink-800">SHAREABLE AF</span>
+                                </div>
+                                <p class="text-xs text-slate-500">Warm, velvety white cheddar melted with craft pilsner. Served with toasted artisan sourdough chunks and microgreens for that organic vibe.</p>
+                            </div>
+                            <span class="font-serif text-lg font-bold text-slate-950">$31.00</span>
+                        </div>
+
+                        <!-- Menu Item 3 -->
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="space-y-1">
+                                <h4 class="font-bold text-slate-950">The Avocado & Cheddar Toast</h4>
+                                <p class="text-xs text-slate-500">Toasted brioche layered with smashed organic avocado, thick shavings of reserve cheddar, and dynamic micro-cilantro. No, buying this won't ruin your home-owning dreams.</p>
+                            </div>
+                            <span class="font-serif text-lg font-bold text-slate-950">$19.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Cocktails & Coping Drinks -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-orange-100/50 space-y-6">
+                    <div class="flex items-center space-x-3 pb-4 border-b border-orange-50">
+                        <span class="text-2xl">🍸</span>
+                        <h3 class="serif-title text-xl font-bold text-slate-950">Libations & Liquid Coping</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Drink 1 -->
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-bold text-slate-950">Existential Dread IPA</h4>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-[9px] font-bold text-emerald-800">CRAFT</span>
+                                </div>
+                                <p class="text-xs text-slate-500">Hyper-local hazy IPA. Complex hops notes with a sharp finish that lingers as long as your imposter syndrome.</p>
+                            </div>
+                            <span class="font-serif text-lg font-bold text-slate-950">$9.50</span>
+                        </div>
+
+                        <!-- Drink 2 -->
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="space-y-1">
+                                <h4 class="font-bold text-slate-950">The "Crying in the Office Bathroom" Negroni</h4>
+                                <p class="text-xs text-slate-500">Cheddar fat-washed dry gin, bitter sweet vermouth, and custom orange bitters. Garnished elegantly with a single dehydrated orange slice.</p>
+                            </div>
+                            <span class="font-serif text-lg font-bold text-slate-950">$17.50</span>
+                        </div>
+
+                        <!-- Drink 3 -->
+                        <div class="flex justify-between items-start gap-4">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-bold text-slate-950">The Anxious Matcha-Sour (Non-Alcoholic)</h4>
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 text-[9px] font-bold text-slate-700">MOCKTAIL</span>
+                                </div>
+                                <p class="text-xs text-slate-500">Fresh organic ceremonial matcha, lemon juice, honey syrup, and aquafaba foam for a fluffy, cloud-like aesthetic top.</p>
+                            </div>
+                            <span class="font-serif text-lg font-bold text-slate-950">$12.00</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- INTERACTIVE BOARD BUILDER SECTION -->
+    <section id="board-builder" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-3 mb-10">
+                <span class="text-xs uppercase font-extrabold tracking-widest text-amber-600">Interactive Lab</span>
+                <h2 class="serif-title text-3xl sm:text-4xl font-bold text-slate-900">Custom Aesthetic Board Builder</h2>
+                <p class="text-sm text-slate-500 max-w-md mx-auto">Pick your bases, artisanal cheddars, and coping accents to preview your visual rating and mock checkout cost.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Builder Controls (7 cols) -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <!-- Step 1: Bases -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+                        <span class="text-xs font-extrabold tracking-wider text-slate-400 block uppercase mb-4">Step 1: Choose Your Bread/Crackers Base</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="relative bg-white p-4 rounded-xl border-2 border-slate-200 cursor-pointer flex flex-col justify-between hover:border-amber-400 transition-all shadow-sm" id="base_sourdough_container">
+                                <input type="radio" name="board_base" value="sourdough" checked onclick="selectBoardItem('base', 'sourdough')" class="absolute top-3 right-3 text-amber-500 focus:ring-amber-400">
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">Artisan Sourdough</h4>
+                                    <p class="text-[10px] text-slate-500 mt-1">Baked with dynamic wild yeast and sourdough mother dating back to 2012.</p>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-900 mt-3">$6.00</span>
+                            </label>
+
+                            <label class="relative bg-white p-4 rounded-xl border-2 border-slate-200 cursor-pointer flex flex-col justify-between hover:border-amber-400 transition-all shadow-sm" id="base_charcoal_container">
+                                <input type="radio" name="board_base" value="charcoal" onclick="selectBoardItem('base', 'charcoal')" class="absolute top-3 right-3 text-amber-500 focus:ring-amber-400">
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">Activated Charcoal Crackers</h4>
+                                    <p class="text-[10px] text-slate-500 mt-1">Gives your feed a dramatic dark charcoal contrast. Mood AF.</p>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-900 mt-3">$8.00</span>
+                            </label>
+
+                            <label class="relative bg-white p-4 rounded-xl border-2 border-slate-200 cursor-pointer flex flex-col justify-between hover:border-amber-400 transition-all shadow-sm" id="base_brioche_container">
+                                <input type="radio" name="board_base" value="brioche" onclick="selectBoardItem('base', 'brioche')" class="absolute top-3 right-3 text-amber-500 focus:ring-amber-400">
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">Buttery Brioche toast</h4>
+                                    <p class="text-[10px] text-slate-500 mt-1">Soft, pillowy, lightly sweet toast with high dairy indulgence.</p>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-900 mt-3">$7.00</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Cheeses -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+                        <span class="text-xs font-extrabold tracking-wider text-slate-400 block uppercase mb-4">Step 2: select Cheddars (Multiple Allowed)</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            
+                            <!-- Cheese 1 -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between shadow-sm">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="chk_cheese_reserve" checked onchange="toggleBoardCheese('reserve')" class="h-4.5 w-4.5 rounded text-amber-500 border-slate-300 focus:ring-amber-400">
+                                    <div>
+                                        <label for="chk_cheese_reserve" class="font-bold text-slate-900 text-sm cursor-pointer">Reserve Sharp Cheddar</label>
+                                        <p class="text-[10px] text-slate-500">18-Month sharp organic reserve</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-900">$12.00</span>
+                            </div>
+
+                            <!-- Cheese 2 -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between shadow-sm">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="chk_cheese_smoked" onchange="toggleBoardCheese('smoked')" class="h-4.5 w-4.5 rounded text-amber-500 border-slate-300 focus:ring-amber-400">
+                                    <div>
+                                        <label for="chk_cheese_smoked" class="font-bold text-slate-900 text-sm cursor-pointer">Applewood Smoked Cheddar</label>
+                                        <p class="text-[10px] text-slate-500">Infused with deep smokey vibes</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-900">$14.00</span>
+                            </div>
+
+                            <!-- Cheese 3 -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between shadow-sm">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="chk_cheese_truffle" onchange="toggleBoardCheese('truffle')" class="h-4.5 w-4.5 rounded text-amber-500 border-slate-300 focus:ring-amber-400">
+                                    <div>
+                                        <label for="chk_cheese_truffle" class="font-bold text-slate-900 text-sm cursor-pointer">Cheddar-Truffle Infusion</label>
+                                        <p class="text-[10px] text-slate-500">Decadent black truffle notes</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-900">$18.00</span>
+                            </div>
+
+                            <!-- Cheese 4 -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between shadow-sm">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="chk_cheese_habanero" onchange="toggleBoardCheese('habanero')" class="h-4.5 w-4.5 rounded text-amber-500 border-slate-300 focus:ring-amber-400">
+                                    <div>
+                                        <label for="chk_cheese_habanero" class="font-bold text-slate-900 text-sm cursor-pointer">Sweet Habanero Cheddar</label>
+                                        <p class="text-[10px] text-slate-500">Sweet heat for spicy millennials</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-900">$13.00</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Accents -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+                        <span class="text-xs font-extrabold tracking-wider text-slate-400 block uppercase mb-4">Step 3: Coping Accents & Dips (Multiple Allowed)</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            
+                            <!-- Accent 1 -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between shadow-sm">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="chk_accent_honey" checked onchange="toggleBoardAccent('honey')" class="h-4.5 w-4.5 rounded text-amber-500 border-slate-300 focus:ring-amber-400">
+                                    <div>
+                                        <label for="chk_accent_honey" class="font-bold text-slate-900 text-sm cursor-pointer">Organic Hot Honey</label>
+                                        <p class="text-[10px] text-slate-500">Drizzled with wildflower spicy honey</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-900">$4.00</span>
+                            </div>
+
+                            <!-- Accent 2 -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between shadow-sm">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="chk_accent_figs" onchange="toggleBoardAccent('figs')" class="h-4.5 w-4.5 rounded text-amber-500 border-slate-300 focus:ring-amber-400">
+                                    <div>
+                                        <label for="chk_accent_figs" class="font-bold text-slate-900 text-sm cursor-pointer">Artisanal Mission Figs</label>
+                                        <p class="text-[10px] text-slate-500">Provides luxurious aesthetic texture</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-900">$5.00</span>
+                            </div>
+
+                            <!-- Accent 3 -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between shadow-sm">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="chk_accent_prosciutto" onchange="toggleBoardAccent('prosciutto')" class="h-4.5 w-4.5 rounded text-amber-500 border-slate-300 focus:ring-amber-400">
+                                    <div>
+                                        <label for="chk_accent_prosciutto" class="font-bold text-slate-900 text-sm cursor-pointer">Prosciutto di Parma</label>
+                                        <p class="text-[10px] text-slate-500">Delicate, hand-sliced premium meats</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-900">$8.00</span>
+                            </div>
+
+                            <!-- Accent 4 -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between shadow-sm">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="chk_accent_microgreens" checked onchange="toggleBoardAccent('microgreens')" class="h-4.5 w-4.5 rounded text-amber-500 border-slate-300 focus:ring-amber-400">
+                                    <div>
+                                        <label for="chk_accent_microgreens" class="font-bold text-slate-900 text-sm cursor-pointer">Organic Microgreens</label>
+                                        <p class="text-[10px] text-slate-500">To satisfy your inner green parent vibe</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-900">$3.00</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Live Visual Display & Invoice (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-slate-950 text-white rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden flex flex-col justify-between">
+                        <!-- Abstract Top Blur -->
+                        <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-amber-500/10 blur-2xl"></div>
+
+                        <div class="space-y-6 relative z-10">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Dynamic Board Preview</span>
+                                <span class="text-[10px] uppercase font-semibold text-slate-400">Active Board ID #2027</span>
+                            </div>
+
+                            <!-- Live Visual Board Rendering Box -->
+                            <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center space-y-4">
+                                <div class="flex items-center justify-center gap-2">
+                                    <!-- Dynamic Emojis representing choices will display here -->
+                                    <div id="visual-board-emojis" class="text-5xl tracking-widest transition-all">
+                                        🥖 🧀 🍯 🌿
+                                    </div>
+                                </div>
+                                <p id="visual-board-name" class="font-serif text-lg text-amber-100 font-semibold italic">My Curated Sourdough Board</p>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/20" id="visual-board-tier">
+                                    Aesthetic AF Tier
+                                </span>
+                            </div>
+
+                            <!-- List breakdown -->
+                            <div class="space-y-3 text-xs text-slate-300">
+                                <div class="flex justify-between border-b border-white/5 pb-2">
+                                    <span>Selected Base:</span>
+                                    <span id="breakdown-base" class="font-medium text-white">Artisan Sourdough ($6.00)</span>
+                                </div>
+                                <div class="flex justify-between border-b border-white/5 pb-2">
+                                    <span>Cheddars Added:</span>
+                                    <span id="breakdown-cheeses" class="font-medium text-white">Reserve Cheddar</span>
+                                </div>
+                                <div class="flex justify-between border-b border-white/5 pb-2">
+                                    <span>Accents Added:</span>
+                                    <span id="breakdown-accents" class="font-medium text-white">Hot Honey, Microgreens</span>
+                                </div>
+                                <div class="flex justify-between pt-2">
+                                    <span class="text-slate-400 uppercase font-bold tracking-wider">Estimated Price:</span>
+                                    <span id="breakdown-total" class="font-serif text-xl font-bold text-amber-400">$25.00</span>
+                                </div>
+                            </div>
+
+                            <button onclick="orderBoard()" class="w-full py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition-all text-center">
+                                Add Board to Vibe Cart 🛒
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- RESERVATIONS / BOOK A VIBE SECTION -->
+    <section id="book" class="py-16 bg-gradient-to-t from-amber-50/50 to-white">
+        <div class="max-w-xl mx-auto px-4 sm:px-6">
+            <div class="bg-white border border-amber-100/80 rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-pink-400 via-amber-400 to-emerald-400"></div>
+
+                <div class="space-y-6">
+                    <div class="text-center space-y-2">
+                        <h3 class="serif-title text-2xl sm:text-3xl font-bold text-slate-900">Secure Your Vibe Spot</h3>
+                        <p class="text-xs text-slate-500 max-w-xs mx-auto">Skip the slack messages, close your laptop, and lock down a gorgeous table on our rooftop.</p>
+                    </div>
+
+                    <!-- Input Fields -->
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Your Full Name</label>
+                            <input type="text" id="reserve-name" placeholder="Anxious Millennial" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:border-amber-400 focus:ring-0">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Date</label>
+                                <input type="date" id="reserve-date" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:border-amber-400 focus:ring-0">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Number of Burnouts</label>
+                                <select id="reserve-size" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:border-amber-400 focus:ring-0">
+                                    <option value="1">1 (Just me & my stress)</option>
+                                    <option value="2">2 (Aesthetic Date)</option>
+                                    <option value="4">4 (Gossip Group Therapy)</option>
+                                    <option value="6">6 (Aesthetic Mastermind)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Select Coping Package</label>
+                            <select id="reserve-package" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:border-amber-400 focus:ring-0">
+                                <option value="standard">Standard: General Rooftop Entry ($10 deposit)</option>
+                                <option value="premium">Premium: Hot Honey & Sourdough Guaranteed Setup ($30 deposit)</option>
+                                <option value="dread">Vibe Package: 1 IPA + 1 sharp reserve + free quiet quitting space ($45 deposit)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button onclick="triggerReservation()" class="w-full py-4 rounded-xl bg-slate-950 text-white font-bold text-center hover:bg-cheddar hover:text-slate-950 transition-all shadow-md">
+                        Commit To Doing This 📅
+                    </button>
+
+                    <p class="text-[10px] text-center text-slate-400 leading-relaxed max-w-xs mx-auto">
+                        Reservations are fully mock. If you click, we'll give you a beautiful confirmation overlay to celebrate your future offline journey.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOATING POPUPS FOR INTERACTION FEEDBACK -->
+    <div id="vibe-popup" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-2xl border border-white/10 flex items-center space-x-3 max-w-sm">
+            <span class="text-2xl" id="popup-emoji">🎉</span>
+            <div>
+                <span class="font-bold text-xs text-amber-400 block" id="popup-title">Added!</span>
+                <span class="text-[10px] text-slate-300 block leading-tight" id="popup-message">Item added to your spiritual cart.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOCK RESERVATION CONFIRMATION DIALOG -->
+    <div id="confirmation-dialog" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] p-6 sm:p-10 max-w-md w-full shadow-2xl text-center space-y-6 border border-amber-100">
+            <div class="text-6xl animate-bounce">📱💻🔒</div>
+            <h3 class="serif-title text-2xl font-extrabold text-slate-900">Vibe Confirmed!</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                Good job, <strong id="conf-name" class="font-semibold text-slate-900">Anxious Millennial</strong>! Your reservation on <strong id="conf-date" class="font-semibold text-slate-900">June 23, 2026</strong> for <strong id="conf-size" class="font-semibold text-slate-900">2</strong> is finalized. You have taken a vital step toward absolute unbotheredness.
+            </p>
+            <div class="bg-amber-50 p-4 rounded-2xl border border-amber-100 text-xs space-y-1.5 text-left text-amber-950">
+                <div class="flex justify-between"><span>Vibe Package:</span><span id="conf-pkg" class="font-bold uppercase">Standard</span></div>
+                <div class="flex justify-between"><span>Status:</span><span class="font-bold text-emerald-700">Committed (No Slack Allowed)</span></div>
+            </div>
+            <button onclick="closeConfirmation()" class="w-full py-3.5 bg-slate-950 text-white font-bold rounded-xl hover:bg-slate-800 transition-colors">
+                Back to Offline Existence
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <h4 class="serif-title text-white text-lg font-bold">Cheddar O'Chucklesmiths</h4>
+            <p class="text-xs max-w-md mx-auto leading-relaxed">
+                A rooftop experience situated beautifully above the corporate hubbub. We do not answer emails on weekends, but we do pull aesthetic organic cheese with high commitment.
+            </p>
+            <div class="text-[10px] text-slate-600">
+                Knoxville, TN — © 2026 Cheddar O'Chucklesmiths Inc. No thoughts, just curds.
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- CODE SCRIPT LOGIC -->
+    <script>
+        // MOBILE NAV LOGIC
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobile-nav');
+            if (nav.classList.contains('hidden')) {
+                nav.classList.remove('hidden');
+            } else {
+                nav.classList.add('hidden');
+            }
+        }
+
+        // QUIZ STATE ENGINE
+        const QUIZ_QUESTIONS = [
+            {
+                text: "What is your current coping mechanism for corporate burnout?",
+                options: [
+                    { text: "Adding 17 items to a cart, looking at the shipping fee, and exiting", points: "reserve" },
+                    { text: "Buying another houseplant that will inevitably neglect me back", points: "smoked" },
+                    { text: "Staring blankly at my Slack window hoping someone sends a funny GIF", points: "truffle" },
+                    { text: "Uncontrollable consumerism of artisanal dairy products", points: "habanero" }
+                ]
+            },
+            {
+                text: "Pick an aesthetic quote to summarize your spiritual state today:",
+                options: [
+                    { text: "Unbothered. Moisturized. In my lane. Eating brie.", points: "truffle" },
+                    { text: "This Zoom meeting could have been an existential sigh", points: "reserve" },
+                    { text: "Adulting is 10/10 a scam. Recommend refund.", points: "habanero" },
+                    { text: "Stressed, blessed, and cheddar-obsessed", points: "smoked" }
+                ]
+            },
+            {
+                text: "What is your primary relationship goal?",
+                options: [
+                    { text: "Finding someone who looks at me the way I look at a cheese pull", points: "reserve" },
+                    { text: "A quiet partner who also quietly hates emails", points: "smoked" },
+                    { text: "A gourmet picnic on a rooftop, free from laptop screens", points: "truffle" },
+                    { text: "Spicy arguments over whether cheddar is better than gouda", points: "habanero" }
+                ]
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let quizAnswers = [];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-content');
+            
+            if (currentQuizIndex >= QUIZ_QUESTIONS.length) {
+                // Determine Result
+                renderQuizResult();
+                return;
+            }
+
+            const question = QUIZ_QUESTIONS[currentQuizIndex];
+            
+            // Progress Bar & indicators
+            const progressPercent = Math.round(((currentQuizIndex + 1) / QUIZ_QUESTIONS.length) * 100);
+            document.getElementById('quiz-progress-text').innerText = `Question ${currentQuizIndex + 1} of ${QUIZ_QUESTIONS.length}`;
+            document.getElementById('quiz-progress-percent').innerText = `${progressPercent}%`;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+            // Render Options
+            let html = `<h4 class="serif-title text-lg sm:text-xl font-bold text-slate-900 leading-tight">${question.text}</h4>`;
+            html += `<div class="grid grid-cols-1 gap-3 mt-4">`;
+            question.options.forEach((opt, idx) => {
+                html += `
+                    <button onclick="selectQuizOption('${opt.points}')" class="w-full text-left p-4 rounded-xl bg-white border border-slate-200 hover:border-amber-400 hover:bg-amber-50/20 text-slate-700 text-sm font-medium transition-all duration-200 shadow-sm flex items-center justify-between">
+                        <span>${opt.text}</span>
+                        <span class="text-slate-300">→</span>
+                    </button>
+                `;
+            });
+            html += `</div>`;
+            container.innerHTML = html;
+
+            // Manage back button state
+            const backBtn = document.getElementById('quiz-back-btn');
+            if (currentQuizIndex > 0) {
+                backBtn.disabled = false;
+                backBtn.classList.remove('opacity-0');
+            } else {
+                backBtn.disabled = true;
+                backBtn.classList.add('opacity-0');
+            }
+        }
+
+        function selectQuizOption(points) {
+            quizAnswers[currentQuizIndex] = points;
+            currentQuizIndex++;
+            renderQuiz();
+        }
+
+        function prevQuizQuestion() {
+            if (currentQuizIndex > 0) {
+                currentQuizIndex--;
+                renderQuiz();
+            }
+        }
+
+        function renderQuizResult() {
+            const container = document.getElementById('quiz-content');
+            
+            // Calculate highest selected point type
+            const counts = {};
+            let maxPoints = quizAnswers[0];
+            let maxCount = 1;
+            for(let i = 0; i < quizAnswers.length; i++) {
+                const el = quizAnswers[i];
+                if(counts[el] == null) counts[el] = 1;
+                else counts[el]++;
+                if(counts[el] > maxCount) {
+                    maxPoints = el;
+                    maxCount = counts[el];
+                }
+            }
+
+            let resultTitle = "";
+            let resultDesc = "";
+            let resultEmoji = "🧀";
+
+            if (maxPoints === "reserve") {
+                resultTitle = "The Sharp Burnout Cheddar Vibe";
+                resultDesc = "You are sharp, classic, and highly aged by corporate expectations. You survive on caffeine and unexpressed workplace sighs. Your spiritual healing is an unbothered slice of raw reserve.";
+                resultEmoji = "☕🧀";
+            } else if (maxPoints === "smoked") {
+                resultTitle = "The Smokey Sourdough Romanticist";
+                resultDesc = "Deep, rustic, and slightly dramatic. You appreciate the slow rise of sourdough and the rich visual aesthetic of activated charcoal. You handle life by getting cozy under soft blankets.";
+                resultEmoji = "🥖🔥";
+            } else if (maxPoints === "truffle") {
+                resultTitle = "The Truffle-Infused Luxury Escapist";
+                resultDesc = "You cope with existental dread by seeking decadent micro-luxuries. If you're going to suffer, you'll suffer with organic black truffle and hot honey glaze. 10/10 aesthetic pull energy.";
+                resultEmoji = "🍯🌿";
+            } else {
+                resultTitle = "The Sweet Spicy Habanero Renegade";
+                resultDesc = "You are spicy, unexpected, and willing to challenge the corporate status quo. You might quiet quit tomorrow just to make your team leader anxious. Keep that fiery cheese energy burning!";
+                resultEmoji = "🌶️🔥";
+            }
+
+            container.innerHTML = `
+                <div class="text-center space-y-4 py-4 animate-fade-in">
+                    <div class="text-6xl">${resultEmoji}</div>
+                    <span class="text-xs uppercase font-extrabold tracking-widest text-amber-500">Your Spiritual Diagnosis</span>
+                    <h3 class="serif-title text-2xl sm:text-3xl font-extrabold text-slate-950">${resultTitle}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed max-w-md mx-auto">${resultDesc}</p>
+                    <button onclick="resetQuiz()" class="mt-4 px-6 py-2.5 rounded-full bg-slate-900 text-white font-bold text-xs hover:bg-amber-500 hover:text-slate-900 transition-all">
+                        Retry Diagnostic
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('quiz-progress-text').innerText = `Finished!`;
+            document.getElementById('quiz-progress-percent').innerText = `100%`;
+            document.getElementById('quiz-progress-bar').style.width = `100%`;
+        }
+
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            quizAnswers = [];
+            renderQuiz();
+        }
+
+        // INITIAL QUIZ RUN
+        renderQuiz();
+
+
+        // INTERACTIVE BOARD BUILDER LOGIC
+        const BOARD_PRICES = {
+            base: { sourdough: 6, charcoal: 8, brioche: 7 },
+            cheeses: { reserve: 12, smoked: 14, truffle: 18, habanero: 13 },
+            accents: { honey: 4, figs: 5, prosciutto: 8, microgreens: 3 }
+        };
+
+        let currentBoard = {
+            base: 'sourdough',
+            cheeses: ['reserve'],
+            accents: ['honey', 'microgreens']
+        };
+
+        function selectBoardItem(type, option) {
+            currentBoard[type] = option;
+            
+            // Adjust Radio styling containers
+            const sourdough = document.getElementById('base_sourdough_container');
+            const charcoal = document.getElementById('base_charcoal_container');
+            const brioche = document.getElementById('base_brioche_container');
+
+            sourdough.className = "relative bg-white p-4 rounded-xl border-2 border-slate-200 cursor-pointer flex flex-col justify-between hover:border-amber-400 transition-all shadow-sm";
+            charcoal.className = "relative bg-white p-4 rounded-xl border-2 border-slate-200 cursor-pointer flex flex-col justify-between hover:border-amber-400 transition-all shadow-sm";
+            brioche.className = "relative bg-white p-4 rounded-xl border-2 border-slate-200 cursor-pointer flex flex-col justify-between hover:border-amber-400 transition-all shadow-sm";
+
+            if (option === 'sourdough') sourdough.classList.add('border-amber-500');
+            if (option === 'charcoal') charcoal.classList.add('border-amber-500');
+            if (option === 'brioche') brioche.classList.add('border-amber-500');
+
+            recalculateBoard();
+        }
+
+        function toggleBoardCheese(id) {
+            const chk = document.getElementById(`chk_cheese_${id}`);
+            if (chk.checked) {
+                if (!currentBoard.cheeses.includes(id)) currentBoard.cheeses.push(id);
+            } else {
+                currentBoard.cheeses = currentBoard.cheeses.filter(c => c !== id);
+            }
+            recalculateBoard();
+        }
+
+        function toggleBoardAccent(id) {
+            const chk = document.getElementById(`chk_accent_${id}`);
+            if (chk.checked) {
+                if (!currentBoard.accents.includes(id)) currentBoard.accents.push(id);
+            } else {
+                currentBoard.accents = currentBoard.accents.filter(a => a !== id);
+            }
+            recalculateBoard();
+        }
+
+        function formatCurr(num) {
+            return '$' + num.toFixed(2);
+        }
+
+        function recalculateBoard() {
+            let total = BOARD_PRICES.base[currentBoard.base];
+            
+            // Cheeses cost
+            currentBoard.cheeses.forEach(c => {
+                total += BOARD_PRICES.cheeses[c];
+            });
+
+            // Accents cost
+            currentBoard.accents.forEach(a => {
+                total += BOARD_PRICES.accents[a];
+            });
+
+            // Update Breakdown Panel
+            let baseLabel = "Artisan Sourdough";
+            if (currentBoard.base === 'charcoal') baseLabel = "Activated Charcoal";
+            if (currentBoard.base === 'brioche') baseLabel = "Buttery Brioche";
+
+            document.getElementById('breakdown-base').innerText = `${baseLabel} (${formatCurr(BOARD_PRICES.base[currentBoard.base])})`;
+
+            // Cheeses list
+            const cheeseNames = currentBoard.cheeses.map(c => c.charAt(0).toUpperCase() + c.slice(1) + " Cheddar");
+            document.getElementById('breakdown-cheeses').innerText = cheeseNames.length > 0 ? cheeseNames.join(', ') : 'None';
+
+            // Accents list
+            const accentNames = currentBoard.accents.map(a => a.charAt(0).toUpperCase() + a.slice(1));
+            document.getElementById('breakdown-accents').innerText = accentNames.length > 0 ? accentNames.join(', ') : 'None';
+
+            // Total
+            document.getElementById('breakdown-total').innerText = formatCurr(total);
+
+            // Dynamically build emoji list and visual metadata based on options
+            let emojis = "";
+            if (currentBoard.base === 'sourdough') emojis += "🥖";
+            if (currentBoard.base === 'charcoal') emojis += "🌑";
+            if (currentBoard.base === 'brioche') emojis += "🍞";
+
+            currentBoard.cheeses.forEach(() => emojis += " 🧀");
+            currentBoard.accents.forEach(a => {
+                if (a === 'honey') emojis += " 🍯";
+                if (a === 'figs') emojis += " 🍇";
+                if (a === 'prosciutto') emojis += " 🥓";
+                if (a === 'microgreens') emojis += " 🌿";
+            });
+
+            document.getElementById('visual-board-emojis').innerText = emojis;
+
+            // Board Name & Vibe rating dynamically calculated
+            const complexity = currentBoard.cheeses.length + currentBoard.accents.length;
+            let rating = "Aesthetic AF Tier";
+            let name = `Curated ${baseLabel} Board`;
+
+            if (complexity >= 6) {
+                rating = "Elite Coping S Tier";
+                name = `Existential Feast Board`;
+            } else if (complexity <= 2) {
+                rating = "Minimalist Slack Vibe";
+                name = `Quiet Quitter Board`;
+            }
+
+            document.getElementById('visual-board-name').innerText = name;
+            document.getElementById('visual-board-tier').innerText = rating;
+        }
+
+        function orderBoard() {
+            triggerPopup("🛒 Board Stashed!", "Added your aesthetic setup directly to your spiritual cart.", "🎉");
+        }
+
+        // Action popup feedback handler
+        function triggerPopup(title, msg, emoji) {
+            document.getElementById('popup-title').innerText = title;
+            document.getElementById('popup-message').innerText = msg;
+            document.getElementById('popup-emoji').innerText = emoji;
+
+            const popup = document.getElementById('vibe-popup');
+            popup.classList.remove('opacity-0', 'translate-y-24', 'pointer-events-none');
+            
+            setTimeout(() => {
+                popup.classList.add('opacity-0', 'translate-y-24', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // RESERVATION ACTIONS
+        function triggerReservation() {
+            const name = document.getElementById('reserve-name').value || "Anxious Millennial";
+            const rawDate = document.getElementById('reserve-date').value || "2026-06-24";
+            const size = document.getElementById('reserve-size').value;
+            const package = document.getElementById('reserve-package').value;
+
+            // Beautiful formatted date
+            const d = new Date(rawDate);
+            const formattedDate = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            document.getElementById('conf-name').innerText = name;
+            document.getElementById('conf-date').innerText = formattedDate;
+            document.getElementById('conf-size').innerText = size === "1" ? "1 Burnout" : `${size} Burnouts`;
+            document.getElementById('conf-pkg').innerText = package.toUpperCase() + " PACKAGE";
+
+            const dialog = document.getElementById('confirmation-dialog');
+            dialog.classList.remove('hidden');
+            dialog.classList.add('flex');
+        }
+
+        function closeConfirmation() {
+            const dialog = document.getElementById('confirmation-dialog');
+            dialog.classList.remove('flex');
+            dialog.classList.add('hidden');
+            triggerPopup("Booked!", "A confirmation was sent directly to your imaginary planner.", "📅");
+        }
+
+        // Initialize board
+        recalculateBoard();
+    </script>
+
+</body>
+</html>
